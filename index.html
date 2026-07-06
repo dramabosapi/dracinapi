@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DracinAPI — Satu API untuk 42 Platform Drama China & Drama Pendek | Dracin API</title>
+  <meta name="description" content="DracinAPI adalah REST API terpadu untuk 42 platform drama China (dracin) dan drama pendek. Akses data drama, episode, streaming HLS dari DramaBox, ShortMax, ReelShort, iDrama, FlexTV, dan 37 provider lainnya. API Dracin terlengkap.">
+  <meta name="keywords" content="dracinapi, dracin api, api dracin, dracin, drama china api, chinese drama api, short drama api, dramabox api, shortmax api, reelshort api, idrama api, flextv api, drama pendek api, streaming api, hls api">
+  <meta name="author" content="DracinAPI">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://apidracin.github.io/dracinapi/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="DracinAPI — Satu API untuk 42 Platform Drama China & Drama Pendek">
+  <meta property="og:description" content="REST API terpadu untuk 42 platform drama China dan drama pendek. 100K+ judul, 8M+ episode, 40+ bahasa, streaming HLS via CDN. Dracin API terlengkap untuk developer.">
+  <meta property="og:url" content="https://apidracin.github.io/dracinapi/">
+  <meta property="og:site_name" content="DracinAPI">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DracinAPI — Satu API untuk 42 Platform Drama China">
+  <meta name="twitter:description" content="REST API terpadu untuk 42 platform drama China dan drama pendek. Dracin API terlengkap untuk developer.">
+
+  <style>
+    :root {
+      --brand: #6366f1;
+      --brand-dark: #4f46e5;
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --border: #334155;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --text-bright: #f8fafc;
+      --success: #22c55e;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 80px 24px 60px;
+      background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 50%, #0c4a6e 100%);
+    }
+    .hero h1 { font-size: 2.8rem; color: var(--text-bright); margin-bottom: 12px; }
+    .hero h1 span { color: var(--brand); }
+    .hero p.tagline { font-size: 1.25rem; color: var(--text-muted); max-width: 640px; margin: 0 auto 32px; }
+    .badges { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 32px; }
+    .badge {
+      display: inline-block; padding: 4px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 600;
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+    }
+    .badge.green { border-color: var(--success); color: var(--success); }
+    .badge.blue { border-color: #3b82f6; color: #3b82f6; }
+    .badge.orange { border-color: #f59e0b; color: #f59e0b; }
+    .cta-group { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; padding: 12px 28px; border-radius: 8px; font-weight: 600; font-size: 1rem;
+      transition: all 0.2s;
+    }
+    .btn-primary { background: var(--brand); color: #fff; }
+    .btn-primary:hover { background: var(--brand-dark); text-decoration: none; }
+    .btn-outline { border: 1px solid var(--border); color: var(--text); }
+    .btn-outline:hover { border-color: var(--brand); color: var(--brand); text-decoration: none; }
+
+    /* Stats */
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 16px; padding: 48px 24px; max-width: 800px; margin: 0 auto;
+    }
+    .stat { text-align: center; }
+    .stat .num { font-size: 2rem; font-weight: 800; color: var(--brand); }
+    .stat .label { font-size: 0.85rem; color: var(--text-muted); }
+
+    /* Section */
+    section { padding: 60px 0; }
+    section:nth-child(even) { background: var(--surface); }
+    .section-title { font-size: 1.8rem; color: var(--text-bright); margin-bottom: 8px; }
+    .section-subtitle { color: var(--text-muted); margin-bottom: 32px; }
+
+    /* Code */
+    pre {
+      background: #0d1117; border: 1px solid var(--border); border-radius: 8px;
+      padding: 20px; overflow-x: auto; font-size: 0.9rem; line-height: 1.6;
+      color: #c9d1d9; margin: 16px 0;
+    }
+    code { font-family: 'SF Mono', Monaco, 'Cascadia Code', monospace; }
+    .kw { color: #ff7b72; }
+    .str { color: #a5d6ff; }
+    .cmt { color: #8b949e; }
+    .fn { color: #d2a8ff; }
+
+    /* API Grid */
+    .api-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .api-card {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+      padding: 24px; transition: border-color 0.2s;
+    }
+    .api-card:hover { border-color: var(--brand); }
+    .api-card h3 { font-size: 1.1rem; color: var(--text-bright); margin-bottom: 6px; }
+    .api-card p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 12px; }
+    .api-card code { font-size: 0.8rem; color: var(--success); }
+
+    /* Provider */
+    .provider-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 8px;
+    }
+    .provider-chip {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 6px;
+      padding: 8px 12px; text-align: center; font-size: 0.85rem; color: var(--text);
+    }
+
+    /* Pricing */
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+    .price-card {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+      padding: 24px; text-align: center;
+    }
+    .price-card.featured { border-color: var(--brand); }
+    .price-card h3 { color: var(--text-bright); margin-bottom: 8px; }
+    .price-card .price { font-size: 1.6rem; font-weight: 800; color: var(--brand); }
+    .price-card .period { font-size: 0.8rem; color: var(--text-muted); }
+    .price-card .original { text-decoration: line-through; color: var(--text-muted); font-size: 0.85rem; }
+    .price-card ul { list-style: none; margin-top: 16px; text-align: left; }
+    .price-card li { font-size: 0.85rem; padding: 4px 0; color: var(--text-muted); }
+    .price-card li::before { content: "✓ "; color: var(--success); }
+
+    /* FAQ */
+    .faq-item { border-bottom: 1px solid var(--border); padding: 20px 0; }
+    .faq-item h3 { font-size: 1rem; color: var(--text-bright); margin-bottom: 8px; }
+    .faq-item p { font-size: 0.9rem; color: var(--text-muted); }
+
+    /* Footer */
+    footer {
+      padding: 40px 24px; text-align: center; border-top: 1px solid var(--border);
+      color: var(--text-muted); font-size: 0.85rem;
+    }
+    footer a { color: var(--text); }
+    .footer-links { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; margin-bottom: 16px; }
+
+    @media (max-width: 640px) {
+      .hero h1 { font-size: 1.8rem; }
+      .hero p.tagline { font-size: 1rem; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "DracinAPI",
+    "alternateName": ["Dracin API", "API Dracin", "Drama China API"],
+    "description": "REST API terpadu untuk 42 platform drama China dan drama pendek. 100K+ judul, 8M+ episode, 40+ bahasa, streaming HLS via CDN.",
+    "url": "https://dracinapi.com",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "AggregateOffer",
+      "lowPrice": "0",
+      "highPrice": "900000",
+      "priceCurrency": "IDR",
+      "offerCount": "6"
+    },
+    "provider": {
+      "@type": "Organization",
+      "name": "DracinAPI",
+      "url": "https://dracinapi.com"
+    },
+    "featureList": [
+      "42 Provider Drama China & Drama Pendek",
+      "100.000+ Judul Drama",
+      "8.000.000+ Episode",
+      "40+ Bahasa",
+      "Streaming HLS",
+      "CDN Global",
+      "REST API JSON"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Apa itu DracinAPI?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "DracinAPI adalah REST API terpadu yang menyediakan akses ke data drama China (dracin) dan drama pendek dari 42 platform sekaligus. Satu API key untuk akses ke DramaBox, ShortMax, ReelShort, iDrama, FlexTV, dan 37 provider lainnya."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Apa itu Dracin API?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Dracin API atau API Dracin adalah istilah populer untuk DracinAPI — layanan API yang mengagregasi data dari 42 platform drama China. Dracin sendiri adalah singkatan dari 'drama China'."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Berapa harga Dracin API?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "DracinAPI tersedia mulai dari Rp 0 (gratis, 1.000 request/bulan). Paket berbayar: Basic Rp 99rb/bulan, Pro Rp 199rb/bulan, 3 Bulan Rp 499rb, dan 1 Tahun Rp 900rb."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Berapa provider yang didukung Dracin API?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "DracinAPI mendukung 42 provider drama China dan drama pendek termasuk DramaBox, ShortMax, ReelShort, iDrama, FlexTV, IQIYI, Bstation, dan 35 provider lainnya."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Bagaimana cara pakai API Dracin?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Daftar gratis di dracinapi.com/register, dapatkan API key, lalu kirim HTTP request dengan header Authorization: Bearer API_KEY. Respons dalam format JSON. Bisa dipanggil dari bahasa pemrograman apapun."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="container">
+      <h1><span>DracinAPI</span> — Dracin API</h1>
+      <p class="tagline">Satu REST API untuk 42 Platform Drama China & Drama Pendek. 100K+ judul, 8M+ episode, 40+ bahasa, streaming HLS via CDN.</p>
+      <div class="badges">
+        <span class="badge green">API Online</span>
+        <span class="badge blue">42 Provider</span>
+        <span class="badge orange">40+ Bahasa</span>
+        <span class="badge">99.9% Uptime</span>
+      </div>
+      <div class="cta-group">
+        <a href="https://dracinapi.com/register" class="btn btn-primary">Daftar Gratis</a>
+        <a href="https://dracinapi.com/docs" class="btn btn-outline">Dokumentasi</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat"><div class="num">42</div><div class="label">Platform Drama</div></div>
+    <div class="stat"><div class="num">100K+</div><div class="label">Judul Drama</div></div>
+    <div class="stat"><div class="num">8M+</div><div class="label">Episode</div></div>
+    <div class="stat"><div class="num">40+</div><div class="label">Bahasa</div></div>
+  </div>
+
+  <!-- Apa Itu -->
+  <section>
+    <div class="container">
+      <h2 class="section-title">Apa Itu DracinAPI?</h2>
+      <p class="section-subtitle">API Dracin terlengkap untuk developer — akses 42 platform drama China dalam satu endpoint.</p>
+      <p>
+        <strong>DracinAPI</strong> (juga dikenal sebagai <strong>Dracin API</strong> atau <strong>API Dracin</strong>) adalah REST API terpadu yang mengagregasi metadata, pencarian, daftar episode, dan URL streaming HLS dari <strong>42 provider drama pendek dan drama China</strong>. Developer cukup integrasi sekali dan langsung mendapat akses ke semua provider melalui endpoint JSON yang konsisten.
+      </p>
+      <br>
+      <p>
+        Daripada membangun scraper untuk setiap platform, DracinAPI menyediakan satu interface yang stabil dan selalu di-update. Cukup satu API key untuk mengakses data dari DramaBox, ShortMax, ReelShort, iDrama, FlexTV, IQIYI, Bstation, dan 35 provider lainnya.
+      </p>
+    </div>
+  </section>
+
+  <!-- Quick Start -->
+  <section>
+    <div class="container">
+      <h2 class="section-title">Mulai Cepat — Pakai API Dracin dalam 5 Menit</h2>
+      <p class="section-subtitle">Daftar, dapatkan API key, dan mulai request.</p>
+
+      <h3 style="color:var(--text-bright); margin-bottom:8px;">1. Install SDK</h3>
+<pre><code><span class="cmt"># Node.js</span>
+npm install dracinapi
+
+<span class="cmt"># Python</span>
+pip install dracinapi</code></pre>
+
+      <h3 style="color:var(--text-bright); margin:24px 0 8px;">2. Contoh JavaScript</h3>
+<pre><code><span class="kw">const</span> DracinAPI = <span class="fn">require</span>(<span class="str">"dracinapi"</span>);
+
+<span class="cmt">// Daftar di https://dracinapi.com/register</span>
+<span class="kw">const</span> api = <span class="kw">new</span> <span class="fn">DracinAPI</span>(<span class="str">"API_KEY_KAMU"</span>);
+
+<span class="cmt">// Cari drama</span>
+<span class="kw">const</span> results = <span class="kw">await</span> api.<span class="fn">search</span>(<span class="str">"dramabox"</span>, <span class="str">"cinta"</span>);
+
+<span class="cmt">// Detail drama</span>
+<span class="kw">const</span> drama = <span class="kw">await</span> api.<span class="fn">detail</span>(<span class="str">"dramabox"</span>, <span class="str">"2047"</span>);
+
+<span class="cmt">// Streaming HLS</span>
+<span class="kw">const</span> stream = <span class="kw">await</span> api.<span class="fn">play</span>(<span class="str">"dramabox"</span>, <span class="str">"2047"</span>, 1);
+console.<span class="fn">log</span>(stream.hlsUrl);</code></pre>
+
+      <h3 style="color:var(--text-bright); margin:24px 0 8px;">3. Contoh Python</h3>
+<pre><code><span class="kw">from</span> dracinapi <span class="kw">import</span> DracinAPI
+
+<span class="cmt"># Daftar di https://dracinapi.com/register</span>
+api = <span class="fn">DracinAPI</span>(<span class="str">"API_KEY_KAMU"</span>)
+
+<span class="cmt"># Cari drama</span>
+results = api.<span class="fn">search</span>(<span class="str">"shortmax"</span>, <span class="str">"CEO"</span>)
+
+<span class="cmt"># Detail drama</span>
+drama = api.<span class="fn">detail</span>(<span class="str">"shortmax"</span>, <span class="str">"8842"</span>)
+
+<span class="cmt"># Streaming HLS</span>
+stream = api.<span class="fn">play</span>(<span class="str">"shortmax"</span>, <span class="str">"8842"</span>, 1)
+<span class="fn">print</span>(stream[<span class="str">"hlsUrl"</span>])</code></pre>
+
+      <h3 style="color:var(--text-bright); margin:24px 0 8px;">4. Contoh cURL</h3>
+<pre><code>curl -H <span class="str">"Authorization: Bearer API_KEY_KAMU"</span> \
+  <span class="str">"https://dracinapi.com/dramabox/api/v1/search?keyword=cinta"</span></code></pre>
+    </div>
+  </section>
+
+  <!-- API Endpoints -->
+  <section>
+    <div class="container">
+      <h2 class="section-title">Endpoint API Dracin</h2>
+      <p class="section-subtitle">8 kategori API untuk semua kebutuhan data drama China.</p>
+      <div class="api-grid">
+        <a href="https://dracinapi.com/docs/search-api" class="api-card">
+          <h3>API Pencarian</h3>
+          <p>Cari drama di semua 42 provider sekaligus.</p>
+          <code>GET /{provider}/api/v1/search</code>
+        </a>
+        <a href="https://dracinapi.com/docs/drama-api" class="api-card">
+          <h3>API Drama</h3>
+          <p>Metadata lengkap: judul, sinopsis, cover, genre.</p>
+          <code>GET /{provider}/api/v1/detail/{id}</code>
+        </a>
+        <a href="https://dracinapi.com/docs/episode-api" class="api-card">
+          <h3>API Episode</h3>
+          <p>Daftar episode dengan thumbnail dan durasi.</p>
+          <code>GET /{provider}/api/v1/episodes/{id}</code>
+        </a>
+        <a href="https://dracinapi.com/docs/stream-api" class="api-card">
+          <h3>API Streaming</h3>
+          <p>URL streaming HLS (.m3u8) multi-quality.</p>
+          <code>GET /{provider}/api/v1/play/{id}/{ep}</code>
+        </a>
+        <a href="https://dracinapi.com/docs/feed-api" class="api-card">
+          <h3>API Feed & Trending</h3>
+          <p>Drama trending, populer, dan terbaru.</p>
+          <code>GET /{provider}/api/v1/home</code>
+        </a>
+        <a href="https://dracinapi.com/docs/genre-api" class="api-card">
+          <h3>API Genre</h3>
+          <p>Jelajahi drama berdasarkan genre.</p>
+          <code>GET /{provider}/api/v1/genre</code>
+        </a>
+        <a href="https://dracinapi.com/docs/provider-api" class="api-card">
+          <h3>API Status Provider</h3>
+          <p>Cek ketersediaan real-time 42 provider.</p>
+          <code>GET /api/status</code>
+        </a>
+        <a href="https://dracinapi.com/docs/download-api" class="api-card">
+          <h3>API Download & CDN</h3>
+          <p>Download langsung dan URL video via CDN.</p>
+          <code>GET /{provider}/api/v1/download/{id}</code>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Provider -->
+  <section>
+    <div class="container">
+      <h2 class="section-title">42 Provider Drama China yang Didukung</h2>
+      <p class="section-subtitle">Semua tersedia lewat satu Dracin API. Satu API key untuk semua platform.</p>
+      <div class="provider-grid">
+        <div class="provider-chip">StarShort</div>
+        <div class="provider-chip">DramaBite</div>
+        <div class="provider-chip">FreeReels</div>
+        <div class="provider-chip">FunDrama</div>
+        <div class="provider-chip">MicroDrama</div>
+        <div class="provider-chip">Vigloo</div>
+        <div class="provider-chip">BiliTV</div>
+        <div class="provider-chip">DramaBox</div>
+        <div class="provider-chip">DramaWave</div>
+        <div class="provider-chip">NetShort</div>
+        <div class="provider-chip">iDrama</div>
+        <div class="provider-chip">ShortMax</div>
+        <div class="provider-chip">GoodShort</div>
+        <div class="provider-chip">Melolo</div>
+        <div class="provider-chip">Velolo</div>
+        <div class="provider-chip">ReelShort</div>
+        <div class="provider-chip">FlickReels</div>
+        <div class="provider-chip">Stardusttv</div>
+        <div class="provider-chip">Serial+</div>
+        <div class="provider-chip">DotDrama</div>
+        <div class="provider-chip">RapidTV</div>
+        <div class="provider-chip">ShortsWave</div>
+        <div class="provider-chip">DramaNova</div>
+        <div class="provider-chip">CubeTV</div>
+        <div class="provider-chip">ReelBuzz</div>
+        <div class="provider-chip">FlareFlow</div>
+        <div class="provider-chip">MoboReels</div>
+        <div class="provider-chip">HappyShort</div>
+        <div class="provider-chip">Reelife</div>
+        <div class="provider-chip">PineDrama</div>
+        <div class="provider-chip">FlexTV</div>
+        <div class="provider-chip">Reelala</div>
+        <div class="provider-chip">Anyreel</div>
+        <div class="provider-chip">RaptDrama</div>
+        <div class="provider-chip">BonusTV</div>
+        <div class="provider-chip">MiniTV</div>
+        <div class="provider-chip">Gold Drama</div>
+        <div class="provider-chip">IQIYI</div>
+        <div class="provider-chip">Bstation</div>
+        <div class="provider-chip">Joyreels</div>
+        <div class="provider-chip">KalosTV</div>
+        <div class="provider-chip">Vibeshort</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section>
+    <div class="container">
+      <h2 class="section-title">Harga API Dracin</h2>
+      <p class="section-subtitle">Mulai gratis, upgrade sesuai kebutuhan.</p>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <h3>Gratis</h3>
+          <div class="price">Rp 0</div>
+          <div class="period">/bulan</div>
+          <ul>
+            <li>1.000 request/bulan</li>
+            <li>42 provider</li>
+            <li>Semua endpoint</li>
+            <li>Support komunitas</li>
+          </ul>
+        </div>
+        <div class="price-card featured">
+          <h3>Basic</h3>
+          <div class="original">Rp 149rb</div>
+          <div class="price">Rp 99rb</div>
+          <div class="period">/bulan</div>
+          <ul>
+            <li>100.000 request/bulan</li>
+            <li>42 provider</li>
+            <li>10 req/detik</li>
+            <li>Support email</li>
+          </ul>
+        </div>
+        <div class="price-card">
+          <h3>Pro</h3>
+          <div class="original">Rp 299rb</div>
+          <div class="price">Rp 199rb</div>
+          <div class="period">/bulan</div>
+          <ul>
+            <li>1.000.000 request/bulan</li>
+            <li>42 provider</li>
+            <li>50 req/detik</li>
+            <li>Support prioritas</li>
+          </ul>
+        </div>
+        <div class="price-card">
+          <h3>1 Tahun</h3>
+          <div class="original">Rp 1.990rb</div>
+          <div class="price">Rp 900rb</div>
+          <div class="period">/tahun</div>
+          <ul>
+            <li>100JT request/bulan</li>
+            <li>42 provider</li>
+            <li>100 req/detik</li>
+            <li>Support prioritas</li>
+          </ul>
+        </div>
+      </div>
+      <p style="text-align:center; margin-top:24px;">
+        <a href="https://dracinapi.com/pricing" class="btn btn-primary">Lihat Harga Lengkap</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section>
+    <div class="container">
+      <h2 class="section-title">FAQ — Dracin API</h2>
+      <p class="section-subtitle">Pertanyaan yang sering ditanyakan tentang DracinAPI.</p>
+
+      <div class="faq-item">
+        <h3>Apa itu DracinAPI / Dracin API?</h3>
+        <p>DracinAPI adalah REST API terpadu yang menyediakan akses ke data drama China (dracin) dan drama pendek dari 42 platform sekaligus. Satu API key untuk akses ke DramaBox, ShortMax, ReelShort, iDrama, FlexTV, dan 37 provider lainnya.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Apa itu API Dracin?</h3>
+        <p>API Dracin adalah istilah populer untuk DracinAPI — layanan API yang mengagregasi data dari 42 platform drama China. "Dracin" adalah singkatan dari "drama China" yang umum digunakan di Indonesia.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Apakah Dracin API gratis?</h3>
+        <p>Ya, ada paket gratis dengan 1.000 request/bulan untuk testing dan development. Paket berbayar mulai dari Rp 99rb/bulan dengan 100.000 request/bulan.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Berapa provider yang didukung API Dracin?</h3>
+        <p>DracinAPI mendukung 42 provider drama pendek dan drama China termasuk DramaBox, ShortMax, ReelShort, FlickReels, iDrama, FlexTV, StarShort, IQIYI, Bstation, dan 33 provider lainnya.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Bahasa pemrograman apa yang bisa pakai Dracin API?</h3>
+        <p>Semua bahasa yang bisa mengirim HTTP request: JavaScript/Node.js, Python, PHP, Go, Java, Dart, Kotlin, Swift, Ruby, dan lainnya. SDK resmi tersedia untuk Node.js (npm) dan Python (PyPI).</p>
+      </div>
+      <div class="faq-item">
+        <h3>Bagaimana cara mulai pakai API Dracin?</h3>
+        <p>Daftar gratis di <a href="https://dracinapi.com/register">dracinapi.com/register</a>, dapatkan API key, lalu kirim HTTP request ke endpoint DracinAPI. Dokumentasi lengkap ada di <a href="https://dracinapi.com/docs">dracinapi.com/docs</a>.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Apakah Dracin API bisa untuk production?</h3>
+        <p>Ya. DracinAPI digunakan oleh beberapa aplikasi production. Uptime 99,9% dengan monitoring 24/7. Paket Pro ke atas direkomendasikan untuk production.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section style="text-align:center; padding:60px 24px;">
+    <div class="container">
+      <h2 class="section-title">Mulai Pakai Dracin API Sekarang</h2>
+      <p style="color:var(--text-muted); margin-bottom:24px;">Daftar gratis, dapatkan API key, dan mulai akses 42 platform drama China dalam hitungan menit.</p>
+      <div class="cta-group">
+        <a href="https://dracinapi.com/register" class="btn btn-primary">Daftar Gratis</a>
+        <a href="https://dracinapi.com/docs" class="btn btn-outline">Baca Dokumentasi</a>
+        <a href="https://www.npmjs.com/package/dracinapi" class="btn btn-outline">npm</a>
+        <a href="https://pypi.org/project/dracinapi/" class="btn btn-outline">PyPI</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-links">
+      <a href="https://dracinapi.com">Website</a>
+      <a href="https://dracinapi.com/docs">Dokumentasi</a>
+      <a href="https://dracinapi.com/pricing">Harga</a>
+      <a href="https://dracinapi.com/providers">Provider</a>
+      <a href="https://dracinapi.com/blog">Blog</a>
+      <a href="https://dracinapi.com/status">Status</a>
+      <a href="https://github.com/apidracin/dracinapi">GitHub</a>
+      <a href="https://www.npmjs.com/package/dracinapi">npm</a>
+      <a href="https://pypi.org/project/dracinapi/">PyPI</a>
+      <a href="https://t.me/nanomilkiss">Telegram</a>
+    </div>
+    <p>&copy; 2026 <a href="https://dracinapi.com">DracinAPI</a> — Satu API untuk 42 Platform Drama China & Drama Pendek</p>
+  </footer>
+
+</body>
+</html>
